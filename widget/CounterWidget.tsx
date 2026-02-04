@@ -69,7 +69,7 @@ export function CounterWidget({
           radius={3}
         />
         <TextWidget
-          text="Powered by Expo"
+          text="Powered by GrknDev"
           style={{
             fontSize: 10,
             color: subtleColor,

@@ -7,11 +7,13 @@ import type {
 } from "react-native-android-widget";
 import { HelloWidget } from "./HelloWidget";
 import { CounterWidget } from "./CounterWidget";
+import MatchWidget from "./MatchWidget";
 
 const nameToWidget = {
   // Hello will be the **name** with which we will reference our widget.
   Hello: HelloWidget,
   Counter: CounterWidget,
+  Match: MatchWidget,
 };
 
 export const COUNTER_STORAGE_KEY = "CounterWidget:count";
@@ -37,6 +39,8 @@ export async function widgetTaskHandler(props: WidgetTaskHandlerProps) {
         props.renderWidget(
           <CounterWidget count={count} backgroundColor={backgroundColor} />
         );
+      } else if (widgetInfo.widgetName === "Match") {
+        props.renderWidget(<Widget width={widgetInfo.width} />);
       } else {
         props.renderWidget(<Widget {...widgetInfo} />);
       }
@@ -51,10 +55,11 @@ export async function widgetTaskHandler(props: WidgetTaskHandlerProps) {
         props.renderWidget(
           <CounterWidget count={count} backgroundColor={backgroundColor} />
         );
+      } else if (widgetInfo.widgetName === "Match") {
+        props.renderWidget(<Widget width={widgetInfo.width} />);
       } else {
         props.renderWidget(<Widget {...widgetInfo} />);
       }
-
       break;
     }
     case "WIDGET_RESIZED": {
@@ -65,6 +70,8 @@ export async function widgetTaskHandler(props: WidgetTaskHandlerProps) {
         props.renderWidget(
           <CounterWidget count={count} backgroundColor={backgroundColor} />
         );
+      } else if (widgetInfo.widgetName === "Match") {
+        props.renderWidget(<Widget width={widgetInfo.width} />);
       } else {
         props.renderWidget(<Widget {...widgetInfo} />);
       }

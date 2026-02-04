@@ -14,7 +14,8 @@
       "backgroundColor": "#000000"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.betoatexpo.androidwidgetapp"
     },
     "android": {
       "adaptiveIcon": {
@@ -32,18 +33,8 @@
       [
         "react-native-android-widget",
         {
+          "fonts": ["./assets/fonts/CalSans-Regular.ttf"],
           "widgets": [
-            {
-              "name": "Hello",
-              "label": "My Hello Widget",
-              "minWidth": "320dp",
-              "minHeight": "120dp",
-              "targetCellWidth": 5,
-              "targetCellHeight": 2,
-              "description": "This is my first widget",
-              "previewImage": "./assets/widget-preview/hello.png",
-              "updatePeriodMillis": 1800000
-            },
             {
               "name": "Counter",
               "label": "My Counter Widget",
@@ -56,6 +47,20 @@
               "updatePeriodMillis": 1800000,
               "widgetFeatures": "reconfigurable",
               "resizeMode": "horizontal|vertical"
+            },
+            {
+              "name": "Match",
+              "label": "My Match Widget",
+              "minWidth": "142dp",
+              "minHeight": "56dp",
+              "maxResizeHeight": "56dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 1,
+              "description": "This is my match widget",
+              "previewImage": "./assets/widget-preview/hello.png",
+              "updatePeriodMillis": 1800000,
+              "widgetFeatures": "reconfigurable",
+              "resizeMode": "horizontal"
             }
           ]
         }

@@ -10,6 +10,7 @@ import {
 import Storage from "expo-sqlite/kv-store";
 import { StatusBar } from "expo-status-bar";
 import { CounterWidget } from "./widget/CounterWidget";
+import MatchWidget from "./widget/MatchWidget";
 
 function getStoredCount() {
   const stored = Storage.getItemSync(COUNTER_STORAGE_KEY);
@@ -35,7 +36,7 @@ export default function App() {
 
   return (
     <>
-      <View style={[styles.container, { backgroundColor }]}>
+      <View style={[styles.container, { backgroundColor: "#000" }]}>
         {/* <WidgetPreview
           renderWidget={() => <HelloWidget />}
           width={320}
@@ -43,13 +44,10 @@ export default function App() {
         /> */}
         <WidgetPreview
           renderWidget={() => (
-            <CounterWidget
-              count={count}
-              backgroundColor={backgroundColor as ColorProp}
-            />
+            <MatchWidget />
           )}
-          width={320}
-          height={200}
+          width={308}
+          height={64}
         />
       </View>
       <StatusBar style="dark" />
